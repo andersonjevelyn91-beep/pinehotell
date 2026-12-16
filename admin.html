@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#a70023" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pine Hotel Admin | Private Site Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="color-scheme3">
+  <!-- Passcode Lock Screen (hidden once unlocked in session) -->
+  <section class="admin-lock-wrap" id="adminLockScreen">
+    <div class="admin-lock-card">
+      <p class="overline">PRIVATE MANAGER</p>
+      <h1>Pine Hotel Admin</h1>
+      <p>This area is hidden from public visitors. Enter the manager passcode to edit rooms, GHC prices, Google Maps, and social links.</p>
+      <form id="adminUnlockForm">
+        <div class="form-field">
+          <label for="adminPinInput">Manager Passcode</label>
+          <input type="password" id="adminPinInput" placeholder="Enter passcode" autocomplete="current-password" required />
+        </div>
+        <p class="admin-pin-error" id="adminPinError" hidden>Incorrect passcode. Please try again.</p>
+        <div class="admin-actions-bar" style="justify-content: space-between; margin-top: 14px;">
+          <a href="./index.html" class="btn btn-secondary btn-sm">← Public Site</a>
+          <button type="submit" class="btn btn-primary btn-sm">Unlock Admin</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="adminApp" hidden>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="./index.html" class="brand-logo">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L6 10h4l-3 6h10l-3-6h4L12 2z"></path>
+            <path d="M12 16v6"></path>
+          </svg>
+        </span>
+        <span class="brand-logo__text">
+          <strong>PINE HOTEL ADMIN</strong>
+          <small>KISSI · PRIVATE MANAGER</small>
+        </span>
+      </a>
+      <div class="admin-actions-bar">
+        <a href="./index.html" class="btn btn-secondary btn-sm">← View Live Site</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="lockAdminBtn">Lock</button>
+        <button type="button" class="btn btn-primary btn-sm" id="saveAllTopBtn">Save Changes</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="admin-hero color-scheme1">
+    <div class="container admin-hero__inner">
+      <div>
+        <h1>Manage Pine Hotel Rooms, GHC Prices &amp; Socials</h1>
+        <p>Upload new room photos, update nightly rates in GHC, edit WhatsApp contact, and add your TikTok, Instagram, and Facebook links.</p>
+      </div>
+      <div class="admin-actions-bar">
+        <button type="button" class="btn btn-secondary btn-sm" id="exportConfigBtn">Download config.js</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="resetDefaultsBtn">Reset Defaults</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="admin-section">
+    <div class="container">
+      <!-- Hotel & WhatsApp Info -->
+      <div class="admin-card">
+        <h2>Hotel &amp; WhatsApp Settings</h2>
+        <p class="admin-card__sub">All "Book on WhatsApp" buttons link directly to the WhatsApp number below.</p>
+        <div class="admin-grid-3">
+          <div class="form-field">
+            <label for="admHotelName">Hotel Name</label>
+            <input type="text" id="admHotelName" />
+          </div>
+          <div class="form-field">
+            <label for="admWhatsappNumber">WhatsApp Number (No + or spaces, e.g. 233241234567)</label>
+            <input type="text" id="admWhatsappNumber" />
+          </div>
+          <div class="form-field">
+            <label for="admWhatsappDisplay">Displayed Phone Number</label>
+            <input type="text" id="admWhatsappDisplay" />
+          </div>
+        </div>
+        <div class="admin-grid-3">
+          <div class="form-field">
+            <label for="admAddress">Hotel Location / Address</label>
+            <input type="text" id="admAddress" />
+          </div>
+          <div class="form-field">
+            <label for="admEmail">Email Address</label>
+            <input type="email" id="admEmail" />
+          </div>
+          <div class="form-field">
+            <label for="admAdminPin">Admin Passcode</label>
+            <input type="text" id="admAdminPin" placeholder="pine2026" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps Settings -->
+      <div class="admin-card">
+        <h2>Google Maps Location</h2>
+        <p class="admin-card__sub">Paste your Google Maps share link and embed URL (or full &lt;iframe&gt; embed code from Google Maps) to update the map on the homepage.</p>
+        <div class="admin-grid-2">
+          <div class="form-field">
+            <label for="admMapLabel">Map Place Label</label>
+            <input type="text" id="admMapLabel" placeholder="Pine Hotel, Kissi, Central Region, Ghana" />
+          </div>
+          <div class="form-field">
+            <label for="admMapShareUrl">Google Maps Share / Directions URL</label>
+            <input type="url" id="admMapShareUrl" placeholder="https://maps.app.goo.gl/..." />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="admMapEmbedUrl">Google Maps Embed URL (or &lt;iframe&gt; snippet)</label>
+          <input type="text" id="admMapEmbedUrl" placeholder="https://www.google.com/maps/embed?pb=..." />
+        </div>
+        <div class="admin-map-preview">
+          <iframe id="admMapPreviewFrame" title="Admin Google Map Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <!-- Social Media Links -->
+      <div class="admin-card">
+        <h2>Social Media Links</h2>
+        <p class="admin-card__sub">Add your TikTok, Instagram, Facebook, X, or YouTube URLs. Leave any field empty to hide it on the homepage.</p>
+        <div class="admin-grid-3">
+          <div class="form-field">
+            <label for="socTiktok">TikTok URL</label>
+            <input type="url" id="socTiktok" placeholder="https://www.tiktok.com/@pinehotel" />
+          </div>
+          <div class="form-field">
+            <label for="socInstagram">Instagram URL</label>
+            <input type="url" id="socInstagram" placeholder="https://www.instagram.com/pinehotel" />
+          </div>
+          <div class="form-field">
+            <label for="socFacebook">Facebook URL</label>
+            <input type="url" id="socFacebook" placeholder="https://www.facebook.com/pinehotel" />
+          </div>
+          <div class="form-field">
+            <label for="socTwitter">X (Twitter) URL</label>
+            <input type="url" id="socTwitter" placeholder="https://x.com/pinehotel" />
+          </div>
+          <div class="form-field">
+            <label for="socYoutube">YouTube URL</label>
+            <input type="url" id="socYoutube" placeholder="https://www.youtube.com/@pinehotel" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Rooms & GHC Pricing -->
+      <div class="admin-card">
+        <div class="section-head-row">
+          <div>
+            <h2>Rooms, Pictures &amp; GHC Prices</h2>
+            <p class="admin-card__sub">Upload a photo from your device or paste an image path/URL, and set nightly prices in GHC.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="addRoomBtn">+ Add New Room</button>
+        </div>
+
+        <div id="adminRoomsList">
+          <!-- Populated by admin.js -->
+        </div>
+
+        <div class="admin-actions-bar" style="justify-content: flex-end; margin-top: 16px;">
+          <a href="./index.html" class="btn btn-secondary">Preview Live Site</a>
+          <button type="button" class="btn btn-primary" id="saveAllBottomBtn">Save All Changes</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <div class="admin-toast" id="adminToast" hidden>Saved!</div>
+
+  <script src="./config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

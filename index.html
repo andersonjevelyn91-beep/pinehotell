@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#a70023" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Pine Hotel | Kissi, Ghana — Standard Hotel Stays &amp; WhatsApp Booking</title>
+  <meta name="description" content="Pine Hotel in Kissi, Ghana offers comfortable hotel rooms, suites, dining, outdoor pool, and instant booking directly on WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="color-scheme1">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="top-utility">
+    <div class="container top-utility__inner">
+      <div class="top-utility__left">
+        <span class="top-utility__badge">PINE HOTEL · KISSI</span>
+        <span class="top-utility__text">Hospitality, comfort &amp; instant reservations on WhatsApp</span>
+      </div>
+      <div class="top-utility__right">
+        <a href="#location" class="top-utility__link js-address-short">Kissi, Ghana</a>
+        <span class="top-utility__sep">|</span>
+        <a href="#reviews" class="top-utility__link js-rating-pill-top">★ 5.0 Reviews</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand-logo" aria-label="Pine Hotel Home">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L6 10h4l-3 6h10l-3-6h4L12 2z"></path>
+            <path d="M12 16v6"></path>
+          </svg>
+        </span>
+        <span class="brand-logo__text">
+          <strong class="js-hotel-name">PINE HOTEL</strong>
+          <small>KISSI · GHANA</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="main-nav__list">
+          <li><a href="#overview" class="main-nav__link active">Overview</a></li>
+          <li><a href="#rooms" class="main-nav__link">Rooms &amp; Suites</a></li>
+          <li><a href="#offers" class="main-nav__link">Offers</a></li>
+          <li><a href="#dining" class="main-nav__link">Dining &amp; Pool</a></li>
+          <li><a href="#reviews" class="main-nav__link">Reviews</a></li>
+          <li><a href="#social" class="main-nav__link">Socials</a></li>
+          <li><a href="#location" class="main-nav__link">Location</a></li>
+          <li><a href="#faq" class="main-nav__link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href="#" class="btn btn-primary btn-sm js-direct-whatsapp" target="_blank" rel="noopener noreferrer">
+          <span class="wa-dot" aria-hidden="true"></span>
+          Book on WhatsApp
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer__inner">
+        <a href="#overview" class="mobile-drawer__link">Overview</a>
+        <a href="#rooms" class="mobile-drawer__link">Rooms &amp; Suites</a>
+        <a href="#offers" class="mobile-drawer__link">Offers &amp; Packages</a>
+        <a href="#dining" class="mobile-drawer__link">Dining &amp; Pool</a>
+        <a href="#reviews" class="mobile-drawer__link">Guest Reviews</a>
+        <a href="#social" class="mobile-drawer__link">Social Media</a>
+        <a href="#location" class="mobile-drawer__link">Location (Kissi)</a>
+        <a href="#faq" class="mobile-drawer__link">FAQ</a>
+        <a href="#" class="btn btn-primary btn-block js-direct-whatsapp" target="_blank" rel="noopener noreferrer">
+          Book on WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Carousel -->
+    <section class="hero-carousel" id="hero" aria-label="Property Photos">
+      <div class="hero-carousel__track" id="heroTrack">
+        <div class="hero-slide active">
+          <img src="./assets/images/exterior-gardens.jpg" alt="Pine Hotel Exterior in Kissi" />
+          <div class="hero-slide__scrim"></div>
+          <div class="hero-slide__caption container">
+            <span class="hero-pill">PINE HOTEL · KISSI, GHANA</span>
+            <h1 class="js-hotel-title">Pine Hotel</h1>
+            <p>Refined guest rooms, courtyard pool, and warm Ghanaian hospitality in Kissi — book directly on WhatsApp.</p>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <img src="./assets/images/room-standard.jpg" alt="Guest Room at Pine Hotel" />
+          <div class="hero-slide__scrim"></div>
+          <div class="hero-slide__caption container">
+            <span class="hero-pill">ROOMS &amp; SUITES</span>
+            <h2>Rest in Modern Comfort</h2>
+            <p>Thoughtfully appointed rooms starting from <span class="js-lowest-rate-inline">GHC 450</span> per night.</p>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <img src="./assets/images/pool-sunset.jpg" alt="Outdoor Pool and Sun Deck at Pine Hotel" />
+          <div class="hero-slide__scrim"></div>
+          <div class="hero-slide__caption container">
+            <span class="hero-pill">RELAX · DINE · UNWIND</span>
+            <h2>Poolside Serenity in Kissi</h2>
+            <p>Enjoy our outdoor pool, all-day dining, fast Wi-Fi, and 24-hour front desk service.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="hero-nav hero-nav--prev" id="heroPrev" aria-label="Previous slide">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button type="button" class="hero-nav hero-nav--next" id="heroNext" aria-label="Next slide">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="hero-controls container">
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero slide pagination">
+          <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+        <button type="button" class="hero-gallery-btn js-open-gallery">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          Gallery (6)
+        </button>
+      </div>
+    </section>
+
+    <!-- Welcome / Heading Section -->
+    <section class="section welcome-section color-scheme1" id="overview">
+      <div class="container welcome-inner">
+        <p class="overline">WELCOME TO <span class="js-hotel-name">PINE HOTEL</span></p>
+        <div class="accent-rule" aria-hidden="true"></div>
+        <h2 class="section-title-lg">Indulge in timeless comfort at our hotel in Kissi</h2>
+        <div class="welcome-copy">
+          <p>
+            Pine Hotel is a welcoming retreat in Kissi, Ghana designed for travelers seeking serene rooms, attentive service,
+            and effortless stays. Whether you are visiting for business, a weekend escape, or a family celebration, our hotel
+            offers well-appointed guest rooms and suites, high-speed Wi-Fi, an outdoor courtyard pool, and signature local
+            and international dining.
+            <span id="welcomeMoreText" hidden>
+              Unwind by the poolside bar, enjoy freshly prepared breakfast each morning at Pine Restaurant, and reserve your
+              room in seconds—just tap Book on WhatsApp to chat directly with our front desk team.
+            </span>
+            <button type="button" class="inline-link-btn" id="welcomeToggleBtn">See More</button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms & Suites Section -->
+    <section class="section rooms-section color-scheme3" id="rooms">
+      <div class="container">
+        <div class="rooms-header">
+          <div>
+            <p class="overline">ACCOMMODATIONS</p>
+            <h2 class="section-title-md">Rooms &amp; Suites</h2>
+            <p class="rooms-from">From <strong id="roomsLowestRate">GHC 450</strong> <span>/ Night · Rates vary by room type</span></p>
+          </div>
+          <div class="rooms-controls">
+            <div class="filter-pills" role="tablist" aria-label="Filter rooms">
+              <button type="button" class="filter-pill active" data-filter="all">All Rooms</button>
+              <button type="button" class="filter-pill" data-filter="standard">Standard</button>
+              <button type="button" class="filter-pill" data-filter="deluxe">Deluxe</button>
+              <button type="button" class="filter-pill" data-filter="suite">Suites</button>
+            </div>
+            <a href="#" class="btn btn-secondary btn-sm js-direct-whatsapp" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="rooms-carousel-meta">
+          <div class="carousel-counter" id="roomsCounter">01 / 05</div>
+          <div class="carousel-arrows">
+            <button type="button" class="line-arrow-btn" id="roomsPrev" aria-label="Scroll rooms left">
+              <span>Prev</span>
+              <span class="arrow-line"></span>
+            </button>
+            <button type="button" class="line-arrow-btn" id="roomsNext" aria-label="Scroll rooms right">
+              <span class="arrow-line"></span>
+              <span>Next</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid">
+          <!-- Populated dynamically from config.js / localStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Offers & Packages -->
+    <section class="section offers-section color-scheme1" id="offers">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <p class="overline">SPECIAL STAYS</p>
+            <h2 class="section-title-md">Offers &amp; Packages</h2>
+          </div>
+          <a href="#" class="tertiary-link js-direct-whatsapp" target="_blank" rel="noopener noreferrer">Inquire on WhatsApp →</a>
+        </div>
+
+        <div class="offers-grid" id="offersGrid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Hotel Information Strip -->
+    <section class="section info-strip color-scheme3" id="info">
+      <div class="container">
+        <h3 class="info-strip__title">HOTEL INFORMATION</h3>
+        <div class="info-strip__grid">
+          <div class="info-card">
+            <span class="info-card__label">Check-out</span>
+            <strong class="info-card__val js-checkout-time">12:00 PM</strong>
+            <small>Late check-out on request</small>
+          </div>
+          <div class="info-card">
+            <span class="info-card__label">Property Policy</span>
+            <strong class="info-card__val">Smoke-Free</strong>
+            <small>Designated outdoor garden zone</small>
+          </div>
+          <div class="info-card">
+            <span class="info-card__label">Front Desk &amp; Parking</span>
+            <strong class="info-card__val">24/7 Open</strong>
+            <small>Free gated parking on-site</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dining, Pool & Experiences -->
+    <section class="section dining-section color-scheme1" id="dining">
+      <div class="container">
+        <div class="feature-split">
+          <div class="feature-split__media">
+            <img src="./assets/images/cafe-square.jpg" alt="Pine Restaurant and Dining" />
+          </div>
+          <div class="feature-split__body">
+            <p class="overline">DINING &amp; REFRESHMENTS</p>
+            <h2 class="section-title-md">Pine Restaurant &amp; Terrace</h2>
+            <p>
+              Start your morning with freshly brewed coffee, warm pastries, and made-to-order Ghanaian and continental
+              breakfasts. Return for relaxed lunches, grilled specialties, and evening drinks overlooking our courtyard pool.
+            </p>
+            <div class="feature-split__meta">
+              <span><strong>Breakfast:</strong> 6:30 AM – 10:30 AM</span>
+              <span><strong>All-Day Dining:</strong> 11:00 AM – 10:30 PM</span>
+            </div>
+            <a href="#" class="btn btn-secondary js-direct-whatsapp" data-wa-text="Hello Pine Hotel, I would like to reserve a room with breakfast." target="_blank" rel="noopener noreferrer">
+              Reserve on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <h2 class="section-title-md text-center mt-5 mb-4">More Ways to Enjoy Your Stay</h2>
+        <div class="experiences-grid">
+          <article class="experience-card">
+            <img src="./assets/images/gym-main.jpg" alt="Fitness Studio at Pine Hotel" />
+            <div class="experience-card__body">
+              <h3>Fitness Studio</h3>
+              <p>Keep up your workout routine with modern cardio machines, free weights, and stretching space.</p>
+            </div>
+          </article>
+          <article class="experience-card">
+            <img src="./assets/images/pool-umbrellas.jpg" alt="Outdoor Pool at Pine Hotel" />
+            <div class="experience-card__body">
+              <h3>Outdoor Courtyard Pool</h3>
+              <p>Unwind on sun loungers beside our tranquil courtyard pool with complimentary towels and Wi-Fi.</p>
+            </div>
+          </article>
+          <article class="experience-card">
+            <img src="./assets/images/pool-bar.jpg" alt="Poolside Bar at Pine Hotel" />
+            <div class="experience-card__body">
+              <h3>Poolside Bar</h3>
+              <p>Enjoy chilled juices, mocktails, cocktails, and light bites served right at the water's edge.</p>
+            </div>
+          </article>
+          <article class="experience-card">
+            <img src="./assets/images/bar.jpg" alt="Evening Bar and Lounge" />
+            <div class="experience-card__body">
+              <h3>Evening Lounge &amp; Bar</h3>
+              <p>Wind down after a day in Kissi and Cape Coast with signature drinks in an intimate atmosphere.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Elevate Your Stay Banner -->
+        <div class="lounge-banner color-scheme2">
+          <div class="lounge-banner__content">
+            <p class="overline overline--light">ELEVATE YOUR STAY</p>
+            <h2>Executive Lounge &amp; Private Events</h2>
+            <p>
+              Enjoy quiet seating for business meetings, private celebrations, or relaxing evenings with personalized
+              refreshments and attentive hospitality from our team.
+            </p>
+            <a href="#" class="btn btn-primary js-direct-whatsapp" data-wa-text="Hello Pine Hotel, I would like to inquire about an Executive Room or private event." target="_blank" rel="noopener noreferrer">
+              Chat on WhatsApp
+            </a>
+          </div>
+          <div class="lounge-banner__media">
+            <img src="./assets/images/lounge.jpg" alt="Executive Lounge at Pine Hotel" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Reviews + Leave a Review Section -->
+    <section class="section reviews-section color-scheme3" id="reviews">
+      <div class="container">
+        <div class="reviews-header">
+          <div>
+            <p class="overline">VERIFIED GUEST FEEDBACK</p>
+            <h2 class="section-title-md">Guest Reviews</h2>
+          </div>
+          <div class="rating-summary-pill">
+            <span class="rating-big" id="avgRatingValue">5.0</span>
+            <div>
+              <div class="stars" id="avgRatingStars" aria-label="Average star rating">★★★★★</div>
+              <small id="totalReviewsLabel">Based on 3 guest reviews</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-layout-stacked">
+          <div class="reviews-cards" id="reviewsGrid">
+            <!-- Populated dynamically from config.js + localStorage -->
+          </div>
+
+          <!-- Leave a Review Form -->
+          <div class="leave-review-card">
+            <div class="leave-review-card__head">
+              <h3>Leave a Review</h3>
+              <p>Stayed at Pine Hotel in Kissi? Share your experience with future guests.</p>
+            </div>
+
+            <form id="leaveReviewForm" class="review-form">
+              <div class="review-form__grid">
+                <div class="form-field">
+                  <label for="revName">Your Name *</label>
+                  <input type="text" id="revName" placeholder="e.g., Kwame A." required />
+                </div>
+                <div class="form-field">
+                  <label for="revRating">Rating *</label>
+                  <select id="revRating" required>
+                    <option value="5">★★★★★ — 5 / 5 Excellent</option>
+                    <option value="4">★★★★☆ — 4 / 5 Very Good</option>
+                    <option value="3">★★★☆☆ — 3 / 5 Good</option>
+                    <option value="2">★★☆☆☆ — 2 / 5 Fair</option>
+                    <option value="1">★☆☆☆☆ — 1 / 5 Poor</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="revTitle">Headline *</label>
+                  <input type="text" id="revTitle" placeholder="e.g., Peaceful stay &amp; clean rooms" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="revComment">Your Review *</label>
+                <textarea id="revComment" rows="3" placeholder="Tell us what you enjoyed about your room, dining, or service..." required></textarea>
+              </div>
+              <div class="review-form__footer">
+                <span class="review-status" id="reviewStatusMsg" hidden></span>
+                <button type="submit" class="btn btn-primary">Post Review</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media Section (Managed from Admin) -->
+    <section class="section social-section color-scheme1" id="social">
+      <div class="container">
+        <div class="social-header text-center">
+          <p class="overline">CONNECT WITH PINE HOTEL</p>
+          <h2 class="section-title-md">Follow Us on Social Media</h2>
+          <p class="social-subtitle">Check out room tours, poolside updates, and special promos on TikTok, Instagram, Facebook, and more.</p>
+        </div>
+
+        <div class="social-grid" id="socialGrid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Location & Getting Here (Pine Hotel, Kissi) -->
+    <section class="section location-section color-scheme2" id="location">
+      <div class="container location-grid">
+        <div class="location-info">
+          <p class="overline overline--light">OUR LOCATION</p>
+          <h2 class="section-title-md">Getting Here — Kissi</h2>
+          <p class="location-address">
+            <strong class="js-hotel-name-plain">Pine Hotel</strong><br />
+            <span class="js-address-full">Pine Hotel, Kissi, Central Region, Ghana</span><br />
+            WhatsApp &amp; Front Desk: <a href="#" class="js-direct-whatsapp" id="locationPhoneLink" target="_blank" rel="noopener noreferrer">+233 20 000 0000</a>
+          </p>
+
+          <div class="accordions accordions--dark">
+            <div class="accordion-item open">
+              <button type="button" class="accordion-trigger" aria-expanded="true">
+                <span>Located in Kissi (Central Region)</span>
+                <span class="accordion-plus">−</span>
+              </button>
+              <div class="accordion-panel">
+                <p>Pine Hotel is situated in Kissi along the Kissi–Elmina corridor, offering quiet surroundings with convenient access to Elmina, Cape Coast, and Takoradi highway routes.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Private Car, Taxi &amp; Ride-Share</span>
+                <span class="accordion-plus">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>Complimentary gated on-site parking is available 24/7 for all guests. Message us on WhatsApp anytime and our reception desk will send you our live GPS pin.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Nearby Landmarks &amp; Attractions</span>
+                <span class="accordion-plus">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>Easy driving access to Elmina Castle, beaches along the Komenda–Edina coast, Kakum National Park day trips, and Cape Coast town center.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <img src="./assets/images/exterior-front.jpg" alt="Pine Hotel Kissi Entrance" />
+          <div class="location-card__overlay">
+            <span class="badge-pill">Pine Hotel · Kissi</span>
+            <h3>Need directions or instant room booking?</h3>
+            <p>Tap below to message our front desk directly on WhatsApp or open Google Maps.</p>
+            <div class="location-card__btns">
+              <a href="#" class="btn btn-primary js-direct-whatsapp" data-wa-text="Hello Pine Hotel Kissi, please share your live Google Maps location pin and room availability." target="_blank" rel="noopener noreferrer">
+                Message Us on WhatsApp
+              </a>
+              <a href="#" class="btn btn-outline-light js-maps-share" id="openMapsBtn" target="_blank" rel="noopener noreferrer">
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Google Maps Section -->
+      <div class="container map-section">
+        <div class="map-section__header">
+          <div>
+            <p class="overline overline--light">GOOGLE MAPS</p>
+            <h3>Find Pine Hotel in Kissi</h3>
+          </div>
+          <a href="#" class="btn btn-outline-light btn-sm js-maps-share" target="_blank" rel="noopener noreferrer">
+            Get Directions →
+          </a>
+        </div>
+        <div class="map-embed-wrap">
+          <iframe
+            id="googleMapFrame"
+            title="Pine Hotel Kissi Google Map"
+            src="https://maps.google.com/maps?q=Kissi,%20Central%20Region,%20Ghana&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Property Details & Policies -->
+    <section class="section policies-section color-scheme3" id="policies">
+      <div class="container">
+        <h2 class="section-title-md mb-4">Property Details &amp; Policies</h2>
+        <div class="policies-grid">
+          <div class="policy-box">
+            <h3>Payments &amp; Reservations</h3>
+            <ul>
+              <li>Tap "Book on WhatsApp" on any room to message our front desk directly.</li>
+              <li>All room prices are listed in Ghana Cedis (GHC).</li>
+              <li>Cash, Mobile Money (MoMo), and Cards accepted.</li>
+            </ul>
+          </div>
+          <div class="policy-box">
+            <h3>Guest Comfort &amp; Hours</h3>
+            <ul>
+              <li>Flexible reception welcome &amp; check-out by 12:00 PM.</li>
+              <li>24/7 front desk &amp; gated security on-site.</li>
+              <li>Calm, smoke-free indoor rooms with outdoor garden access.</li>
+            </ul>
+          </div>
+          <div class="policy-box">
+            <h3>Services &amp; Facilities</h3>
+            <ul>
+              <li>High-speed Wi-Fi across rooms, restaurant, and pool deck.</li>
+              <li>Complimentary parking &amp; laundry service on request.</li>
+              <li>Restaurant, poolside bar &amp; fitness studio.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section color-scheme1" id="faq">
+      <div class="container faq-container">
+        <p class="overline text-center">HELPFUL ANSWERS</p>
+        <h2 class="section-title-md text-center mb-4">Frequently Asked Questions</h2>
+
+        <div class="accordions">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true">
+              <span>How do I book a room at Pine Hotel?</span>
+              <span class="accordion-plus">−</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Simply click "Book on WhatsApp" anywhere on the site or on any room card. It opens WhatsApp straight to our front desk so you can confirm dates and availability immediately.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>What currency are the room rates in?</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>All room prices are quoted in Ghana Cedis (GHC) per night.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Where is Pine Hotel located?</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>Pine Hotel is located in Kissi, Central Region, Ghana. Message us on WhatsApp anytime and we will share our exact GPS location pin.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Is parking available at the hotel?</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>Yes, complimentary secure on-site parking is available for all hotel and restaurant guests.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Standard Hotel Footer -->
+  <footer class="site-footer color-scheme2" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong class="js-hotel-name">PINE HOTEL</strong>
+          <p>Modern rooms, courtyard pool, signature dining, and warm Ghanaian hospitality in Kissi.</p>
+          <p class="footer-contact">
+            <span class="js-address-full">Pine Hotel, Kissi, Central Region, Ghana</span><br />
+            WhatsApp: <a href="#" class="js-direct-whatsapp" id="footerWhatsapp" target="_blank" rel="noopener noreferrer">+233 20 000 0000</a><br />
+            Email: <span id="footerEmail">info@pinehotel.com</span>
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#rooms">Rooms &amp; Suites</a></li>
+            <li><a href="#offers">Offers &amp; Packages</a></li>
+            <li><a href="#dining">Dining &amp; Pool</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Guest Info</h4>
+          <ul>
+            <li><a href="#reviews">Reviews &amp; Feedback</a></li>
+            <li><a href="#social">Social Media</a></li>
+            <li><a href="#location">Location (Kissi)</a></li>
+            <li><a href="#faq">FAQ &amp; Policies</a></li>
+          </ul>
+        </div>
+        <div class="footer-cta-col">
+          <h4>Book Instantly</h4>
+          <p>Chat directly with our front desk on WhatsApp to reserve your stay in seconds.</p>
+          <a href="#" class="btn btn-primary btn-block js-direct-whatsapp" target="_blank" rel="noopener noreferrer">
+            Book on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> <span class="js-hotel-name-plain">Pine Hotel</span> · Kissi, Ghana.</span>
+        <span>All Rates in GHC · Direct WhatsApp Reservations</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Direct WhatsApp Button -->
+  <a href="#" class="floating-wa-btn js-direct-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Book on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.94.55 3.76 1.52 5.31L2 22l4.84-1.48A9.95 9.95 0 0 0 12.03 22c5.52 0 10-4.48 10-10S17.55 2 12.03 2zm5.82 14.2c-.25.7-1.43 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.29-4.91-4.32-5.06-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.22.57.35.08.13.08.73-.17 1.43z"></path>
+    </svg>
+    <span>Book on WhatsApp</span>
+  </a>
+
+  <!-- Room Details Modal -->
+  <div class="modal-backdrop" id="roomModal" hidden role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+    <div class="modal-dialog modal-dialog--room">
+      <div class="modal-header color-scheme2">
+        <div>
+          <span class="modal-eyebrow" id="roomModalBadge">ROOM DETAILS</span>
+          <h2 id="roomModalTitle">Room Name</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="roomModal" aria-label="Close room details">×</button>
+      </div>
+      <div class="modal-body room-modal-body">
+        <img id="roomModalImg" src="" alt="" class="room-modal-img" />
+        <div class="room-modal-info">
+          <div class="room-modal-meta" id="roomModalMeta"></div>
+          <p id="roomModalDesc"></p>
+          <h4>Included Features</h4>
+          <ul id="roomModalAmenities" class="room-modal-list"></ul>
+          <div class="room-modal-footer">
+            <div class="room-modal-price">
+              <span>From</span>
+              <strong id="roomModalPrice">GHC 450</strong>
+              <small>/ night</small>
+            </div>
+            <a href="#" class="btn btn-primary" id="roomModalBookLink" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="galleryModal" hidden role="dialog" aria-modal="true" aria-label="Photo Gallery">
+    <div class="modal-dialog modal-dialog--gallery">
+      <button type="button" class="modal-close modal-close--floating" data-close-modal="galleryModal" aria-label="Close gallery">×</button>
+      <div class="gallery-stage">
+        <button type="button" class="gallery-arrow gallery-arrow--prev" id="galleryPrev" aria-label="Previous photo">‹</button>
+        <img id="galleryImg" src="" alt="" />
+        <button type="button" class="gallery-arrow gallery-arrow--next" id="galleryNext" aria-label="Next photo">›</button>
+      </div>
+      <div class="gallery-caption">
+        <span id="galleryCaptionText"></span>
+        <span id="galleryCounter">1 / 6</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
