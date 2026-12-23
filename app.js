@@ -25,7 +25,17 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
-  const cfg = loadEffectiveConfig();
+  function mergeConfig(base, remote) {
+    return {
+      ...base,
+      ...remote,
+      socials: { ...base.socials, ...(remote.socials || {}) },
+      maps: { ...base.maps, ...(remote.maps || {}) },
+      rooms: Array.isArray(remote.rooms) && remote.rooms.length ? remote.rooms : base.rooms
+    };
+  }
+
+  let cfg = loadEffectiveConfig();
 
   const state = {
     heroIndex: 0,
@@ -559,6 +569,22 @@
     });
   }
 
+  async function syncRemoteConfig() {
+    try {
+      const resp = await fetch("/api/config", { cache: "no-store" });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (!data?.ok || !data.config) return;
+      cfg = mergeConfig(structuredCloneSafe(baseCfg), data.config);
+      initBrandingAndLinks();
+      renderRooms();
+      renderOffers();
+      renderSocialMedia();
+    } catch {
+      // Offline or local file mode: keep local config
+    }
+  }
+
   /* --------------------------------------------------------------------------
      Boot
      -------------------------------------------------------------------------- */
@@ -572,4 +598,5 @@
   renderSocialMedia();
   initPageWidgets();
   initModals();
+  syncRemoteConfig();
 })();

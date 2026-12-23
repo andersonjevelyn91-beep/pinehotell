@@ -5,23 +5,27 @@
   if (!baseCfg) return;
 
   const ADMIN_SESSION_KEY = "pine_hotel_admin_unlocked_v1";
+  const ADMIN_PIN_SESSION_KEY = "pine_hotel_admin_pin_v1";
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
+  }
+
+  function mergeConfig(base, saved) {
+    return {
+      ...clone(base),
+      ...saved,
+      socials: { ...base.socials, ...(saved.socials || {}) },
+      maps: { ...(base.maps || {}), ...(saved.maps || {}) },
+      rooms: Array.isArray(saved.rooms) && saved.rooms.length ? saved.rooms : clone(base.rooms)
+    };
   }
 
   function loadEditableConfig() {
     try {
       const raw = localStorage.getItem(window.PINE_STORAGE_KEY);
       if (!raw) return clone(baseCfg);
-      const saved = JSON.parse(raw);
-      return {
-        ...clone(baseCfg),
-        ...saved,
-        socials: { ...baseCfg.socials, ...(saved.socials || {}) },
-        maps: { ...(baseCfg.maps || {}), ...(saved.maps || {}) },
-        rooms: Array.isArray(saved.rooms) && saved.rooms.length ? saved.rooms : clone(baseCfg.rooms)
-      };
+      return mergeConfig(baseCfg, JSON.parse(raw));
     } catch {
       return clone(baseCfg);
     }
@@ -30,10 +34,16 @@
   let workingCfg = loadEditableConfig();
 
   function getActivePin() {
+    try {
+      const sessionPin = sessionStorage.getItem(ADMIN_PIN_SESSION_KEY);
+      if (sessionPin) return sessionPin;
+    } catch {
+      // ignore
+    }
     return String(workingCfg.adminPin || baseCfg.adminPin || "pine2026");
   }
 
-  function setUnlocked(unlocked) {
+  function setUnlocked(unlocked, verifiedPin = "") {
     const lockEl = document.getElementById("adminLockScreen");
     const appEl = document.getElementById("adminApp");
     if (lockEl) lockEl.hidden = unlocked;
@@ -41,11 +51,29 @@
     try {
       if (unlocked) {
         sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        if (verifiedPin) {
+          sessionStorage.setItem(ADMIN_PIN_SESSION_KEY, verifiedPin);
+        }
       } else {
         sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        sessionStorage.removeItem(ADMIN_PIN_SESSION_KEY);
       }
     } catch {
       // ignore sessionStorage errors
+    }
+  }
+
+  async function loadRemoteConfigIntoAdmin() {
+    try {
+      const resp = await fetch("/api/config", { cache: "no-store" });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (!data?.ok || !data.config) return;
+      workingCfg = mergeConfig(baseCfg, data.config);
+      populateGeneralFields();
+      renderRoomsEditor();
+    } catch {
+      // ignore if offline or local
     }
   }
 
@@ -258,13 +286,54 @@
     };
   }
 
-  function saveAllChanges() {
+  async function saveAllChanges() {
     syncGeneralFieldsIntoWorkingCfg();
+
     try {
       localStorage.setItem(window.PINE_STORAGE_KEY, JSON.stringify(workingCfg));
-      showToast("Saved! Live site updated with new photos, GHC prices & socials.");
-    } catch (err) {
-      showToast("Storage limit reached—try smaller photos or use Download config.js.");
+    } catch {
+      // ignore localStorage quota errors; remote publish can still succeed
+    }
+
+    const saveBtns = [
+      document.getElementById("saveAllTopBtn"),
+      document.getElementById("saveAllBottomBtn")
+    ].filter(Boolean);
+
+    saveBtns.forEach((b) => {
+      b.disabled = true;
+      b.dataset.origText = b.textContent;
+      b.textContent = "Publishing...";
+    });
+
+    try {
+      const resp = await fetch("/api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "save",
+          pin: getActivePin(),
+          config: workingCfg
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+
+      if (resp.ok && data?.ok) {
+        showToast("Published! All devices will now see your updates.");
+      } else if (resp.status === 501) {
+        showToast("Saved locally. Add Vercel GitHub env vars to publish to all devices.");
+      } else if (resp.status === 401) {
+        showToast("Passcode mismatch on server. Lock and unlock with your Vercel ADMIN_PIN.");
+      } else {
+        showToast(data?.error || "Saved locally, but remote publish failed.");
+      }
+    } catch {
+      showToast("Saved locally (offline / local mode).");
+    } finally {
+      saveBtns.forEach((b) => {
+        b.disabled = false;
+        if (b.dataset.origText) b.textContent = b.dataset.origText;
+      });
     }
   }
 
@@ -311,17 +380,42 @@
     }
   });
 
-  document.getElementById("adminUnlockForm")?.addEventListener("submit", (e) => {
+  document.getElementById("adminUnlockForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const input = document.getElementById("adminPinInput");
     const errEl = document.getElementById("adminPinError");
     const entered = String(input?.value || "").trim();
-    if (entered === getActivePin()) {
+    if (!entered) return;
+
+    let verified = false;
+    let serverRejected = false;
+
+    try {
+      const resp = await fetch("/api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "verify", pin: entered })
+      });
+      if (resp.ok) {
+        verified = true;
+      } else if (resp.status === 401) {
+        serverRejected = true;
+      }
+    } catch {
+      // Offline / local mode: fall through to local PIN check
+    }
+
+    if (!verified && !serverRejected) {
+      verified = entered === getActivePin();
+    }
+
+    if (verified) {
       if (errEl) errEl.hidden = true;
       if (input) input.value = "";
-      setUnlocked(true);
+      setUnlocked(true, entered);
       populateGeneralFields();
       renderRoomsEditor();
+      loadRemoteConfigIntoAdmin();
     } else {
       if (errEl) errEl.hidden = false;
       input?.focus();
@@ -353,5 +447,6 @@
   if (isSessionUnlocked) {
     populateGeneralFields();
     renderRoomsEditor();
+    loadRemoteConfigIntoAdmin();
   }
 })();
